@@ -1,0 +1,14 @@
+{
+  "name": "EMSW Student Pick-Up",
+  "short_name": "EMSW Pick-Up",
+  "description": "Live pick-up display and classroom release — The English Modern School, Al Wakra",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#062a17",
+  "theme_color": "#106735",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
