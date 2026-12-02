@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="gas.js"></script>
-<link rel="manifest" href="manifest.webmanifest">
+<script src="install.js"></script>
+<link rel="manifest" href="class.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#062a17">
@@ -371,6 +372,7 @@ var SAVE_STEPS = {
     'Or simply bookmark it: press <b>Ctrl + D</b> (Mac: <b>⌘ + D</b>).']]
 };
 function openSave(dev){
+  if (!dev && window.tryInstall && window.tryInstall()) return;
   dev = dev || saveDevice();
   var s = SAVE_STEPS[dev], link = saveLink();
   var h = '<h3>📲 Save as an app</h3><div class="dv">' + s[0] + '</div><ol>' + s[1].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>';

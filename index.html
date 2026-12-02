@@ -25,6 +25,7 @@ if(p&&m[p]){q.delete('page');var r=q.toString();location.replace(m[p]+(r?'?'+r:'
 
 <!-- Install as an app -->
 <link rel="manifest" href="manifest.webmanifest">
+<script src="install.js"></script>
 <meta name="theme-color" content="#106735">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -79,7 +80,7 @@ document.querySelectorAll('a.card').forEach(a => { a.href = a.dataset.page + '.h
 /* Install as an app (Android / Chrome / Edge). iPhone: Share → Add to Home Screen. */
 let deferred = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-document.getElementById('install').onclick = async () => { if (!deferred) { openSave(); return; } deferred.prompt(); const c = await deferred.userChoice; deferred = null; if (c.outcome !== 'accepted') openSave(); };
+document.getElementById('install').onclick = () => { if (!window.tryInstall()) openSave(); };
 window.addEventListener('appinstalled', () => { document.getElementById('install').style.display = 'none'; });
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) document.getElementById('install').style.display = 'none';
 if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone)
